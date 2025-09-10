@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Control Médico - Bajar de Peso</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="login-container" class="card">
+      <h2>Ingreso al Sistema</h2>
+      <p>Bienvenido al servicio de control médico para cuidar tu peso</p>
+      <input type="text" id="usuario" placeholder="Usuario" />
+      <input type="password" id="clave" placeholder="Contraseña" />
+      <button onclick="login()">Ingresar</button>
+      <p id="mensaje-error" class="error"></p>
+    </div>
+
+    <div id="main-container" class="card oculto">
+      <h1>Control Médico de Peso</h1>
+      <p>Bienvenido a tu espacio personal de seguimiento.</p>
+
+      <h3>Consejos para bajar de peso:</h3>
+      <ul>
+        <li>Beber al menos 2 litros de agua por día.</li>
+        <li>Realizar 30 minutos de ejercicio diario.</li>
+        <li>Seguir una dieta balanceada supervisada por tu médico.</li>
+        <li>Dormir entre 7 y 8 horas por noche.</li>
+      </ul>
+
+      <h3>Registro de Peso</h3>
+      <input type="date" id="fecha" />
+      <input type="number" id="peso" placeholder="Peso en kg" />
+      <button onclick="agregarPeso()">Agregar</button>
+
+      <table id="tabla-pesos">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Peso (kg)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Evolución del Peso</h3>
+      <canvas id="graficoPeso" width="300" height="200"></canvas>
+
+      <section id="diet-shop" class="diet-shop">
+        <div class="shop-header">
+          <h2>Tienda Dietética</h2>
+          <div class="shop-actions">
+            <input
+              id="shop-search"
+              type="search"
+              placeholder="Buscar producto..."
+            />
+            <button id="cart-btn">🛒 <span id="cart-count">0</span></button>
+          </div>
+        </div>
+        <div id="products" class="products-grid"></div>
+      </section>
+
+      <div id="cart-modal" class="cart-modal hidden">
+        <div class="cart-panel">
+          <header class="cart-header">
+            <h3>Carrito</h3>
+            <button id="close-cart">✕</button>
+          </header>
+          <ul id="cart-items" class="cart-items"></ul>
+          <div class="cart-footer">
+            <div class="summary">Total: $<span id="cart-total">0.00</span></div>
+            <div class="cart-actions">
+              <button id="clear-cart">Vaciar</button>
+              <button id="checkout-btn">Pagar</button>
+            </div>
+          </div>
+        </div>
+        <div id="cart-backdrop" class="cart-backdrop"></div>
+      </div>
+
+      <button onclick="logout()">Cerrar Sesión</button>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
